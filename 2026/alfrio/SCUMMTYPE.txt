@@ -1,0 +1,200 @@
+# =============================================================================
+# BASE DE DATOS Y ESTADO DEL MUNDO (Declaración de Instancias)
+# =============================================================================
+
+define room plaza {
+    name = "Plaza del Mercado"
+    desc = "Una plaza ruidosa. Al norte se ve la taberna y al este el bosque."
+}
+
+define room taberna {
+    name = "La Taberna del Trasgo Alegre"
+    desc = "Un lugar oscuro. El mercader descansa en una mesa al fondo."
+}
+
+define room bosque {
+    name = "Sendero del Bosque"
+    desc = "Un camino embarrado flanqueado por árboles antiguos."
+}
+
+define npc mercader {
+    name   = "Maese Tristán"
+    room   = taberna   # Habitación inicial
+    estado = 0         # 0: Neutral, 1: Contento, 2: Enojado
+}
+
+define item espada {
+    name   = "Espada de hierro"
+    room   = null      # No está en el escenario, la tiene el mercader
+    precio = 50
+}
+
+define item colgante {
+    name   = "Colgante familiar"
+    room   = bosque    # Tirado en el suelo del bosque
+}
+
+define player {
+    room = plaza       # Punto de partida del juego
+    oro  = 20
+}
+
+
+# =============================================================================
+# LOGICA GLOBAL DE TRIGGERS Y MOVIMIENTO (Script de Habitaciones)
+# =============================================================================
+
+# --- HABITACIÓN: PLAZA ---
+trigger room:plaza:on_enter {
+    print(room:plaza:desc)
+    if (npc:mercader:estado == 2) {
+        print("El ambiente se siente extrañamente tenso por aquí.")
+    }
+}
+
+trigger room:plaza:go_north {
+    walk_to_room(taberna)
+}
+
+trigger room:plaza:go_east {
+    walk_to_room(bosque)
+}
+
+
+# --- HABITACIÓN: BOSQUE ---
+trigger room:bosque:on_enter {
+    print(room:bosque:desc)
+    if (item:colgante:room == bosque) {
+        print("Ves algo brillando entre el barro del sendero.")
+    }
+}
+
+trigger room:bosque:take_colgante {
+    if (item:colgante:room == bosque) {
+        print("Te agachas y recoges el colgante de plata del suelo.")
+        item:colgante:room = inventory
+        print("[Sistema: Has obtenido 'Colgante familiar']")
+    } else {
+        print("No hay nada que tomar aquí.")
+    }
+}
+
+trigger room:bosque:go_west {
+    walk_to_room(plaza)
+}
+
+
+# --- HABITACIÓN: TABERNA ---
+trigger room:taberna:on_enter {
+    print(room:taberna:desc)
+}
+
+trigger room:taberna:go_south {
+    walk_to_room(plaza)
+}
+
+# Disparador principal para iniciar la conversación al interactuar con el NPC
+trigger room:taberna:talk_mercader {
+    execute_script(dialogo_mercader)
+}
+
+
+# =============================================================================
+# EL GUION DE DIÁLOGO PROCEDURAL (Estilo Bucle SCUMM)
+# =============================================================================
+
+script dialogo_mercader {
+    # 1. Puesta en escena (Cutscene inicial)
+    actor_walk(player, npc:mercader:x - 30, npc:mercader:y)
+    actor_face(player, mercader)
+    actor_face(mercader, player)
+
+    # 2. Saludo dinámico según el estado del NPC
+    if (npc:mercader:estado == 2) {
+        say(mercader, "No tengo tiempo para perder contigo.")
+    } else {
+        say(player, "Buenas tardes, maese.")
+        say(mercader, "Buenas tardes, viajero. ¿En qué puedo ayudarte?")
+    }
+
+    # Flags locales para controlar el flujo interno del menú
+    int conversando = 1
+    int ofreciendo_trabajo = 1
+
+    # 3. Bucle de control del diálogo
+    while (conversando == 1) {
+        
+        # Declaramos las opciones dinámicamente en cada iteración
+        add_choice(1, "¿Cuánto vale esa espada de hierro?")
+        
+        if (ofreciendo_trabajo == 1 && item:colgante:room != inventory && item:colgante:room != mercader) {
+            add_choice(2, "¿Tienes algún trabajo para mí?")
+        }
+        
+        if (item:colgante:room == inventory) {
+            add_choice(3, "He encontrado tu colgante perdido.")
+        }
+        
+        add_choice(4, "Me tengo que ir.")
+
+        # El motor pausa la ejecución y espera el clic/selección del jugador
+        int eleccion = get_user_choice()
+
+        # Procesamos la rama elegida
+        if (eleccion == 1) {
+            say(player, "¿Cuánto vale esa espada de hierro?")
+            say(mercader, "Son 50 monedas de oro. Y ni una moneda menos.")
+            
+            # Sub-menú de compra inmediata
+            add_choice(5, "La compro.")
+            add_choice(6, "Es muy cara.")
+            int compra = get_user_choice()
+            
+            if (compra == 5) {
+                if (player:oro >= item:espada:precio) {
+                    player:oro = player:oro - item:espada:precio
+                    item:espada:room = inventory
+                    say(mercader, "Trátala bien, es acero legítimo.")
+                } else {
+                    say(player, "Vaya... no me alcanza el dinero.")
+                    say(mercader, "Vuelve cuando tengas con qué pagar.")
+                }
+            }
+        }
+        
+        else if (eleccion == 2) {
+            say(player, "¿Tienes algún trabajo para mí?")
+            say(mercader, "Bueno... un trasgo me robó un colgante familiar en el bosque.")
+            say(mercader, "Si lo recuperas, te recompensaré bien.")
+            ofreciendo_trabajo = 0 # Oculta esta pregunta la próxima vez
+        }
+        
+        else if (eleccion == 3) {
+            say(player, "Mira, recuperé esto en el bosque.")
+            say(mercader, "¡Mi colgante! ¡Muchísimas gracias!")
+            
+            # Modificación de estados del juego
+            item:colgante:room = mercader
+            player:oro = player:oro + 100
+            npc:mercader:estado = 1 # El mercader ahora está contento
+            print("[Sistema: Has recibido 100 monedas de oro]")
+        }
+        
+        else if (eleccion == 4) {
+            say(player, "Tengo prisa, nos vemos luego.")
+            if (npc:mercader:estado == 1) {
+                say(mercader, "¡Que te vaya bien, amigo!")
+            } else {
+                say(mercader, "Que los dioses guíen tu camino.")
+            }
+            
+            conversando = 0 # Rompe el bucle while para salir del diálogo
+        }
+
+        # Limpieza obligatoria del menú de pantalla antes de la siguiente vuelta
+        clear_choices()
+    }
+    
+    # Devuelve el control total a la interfaz de exploración del juego
+    print("[Volviendo al juego...]")
+}

@@ -1,0 +1,156 @@
+Diseñar una aventura gráfica clásica *point-and-click* es un viaje hermoso. Es un género donde la historia, los acertijos y la atmósfera lo son todo. Como no dependes de mecánicas complejas de combate o reflejos rápidos, el foco está en la **lógica, la narrativa y la exploración**.
+
+Aquí tienes una guía paso a paso, de principio a fin, para estructurar tu juego:
+
+---
+
+## 1. El Núcleo: Historia, Personaje y Mundo
+
+En una aventura gráfica, el jugador avanza porque quiere saber qué pasa después.
+
+* **El Protagonista:** Necesita una motivación clara. ¿Por qué está ahí? ¿Qué busca? Dale una personalidad definida (puede ser sarcástico, despistado, un detective cínico) porque sus comentarios sobre el mundo serán el 80% del diálogo del juego.
+* **El Conflicto:** Define el gran objetivo final (ej. escapar de una isla, resolver un asesinato, encontrar un tesoro).
+* **El Tono:** Decide si será humorístico (estilo *Monkey Island*), de misterio/noir (*Grim Fandango*), o de terror/ciencia ficción (*I Have No Mouth, and I Must Scream*).
+
+---
+
+## 2. Estructura Narrativa y "Cuello de Botella"
+
+Si el juego es completamente lineal (Haces A $\rightarrow$ Haces B $\rightarrow$ Haces C), el jugador se sentirá atrapado en una película interactiva aburrida. Si es demasiado abierto, se perderá.
+
+La mejor estructura es el **diseño en diamante** o "cuello de botella":
+
+1. **Inicio Lineal:** El jugador aprende las mecánicas básicas en una zona pequeña (ej. salir de su habitación).
+2. **Apertura:** Se abre el mapa. El jugador tiene 3 o 4 acertijos independientes que puede resolver en el orden que quiera. Esto evita la frustración: si se atasca en uno, puede ir a trabajar en otro.
+3. **Cuello de Botella:** Al resolver esos 3 acertijos, se desbloquea un evento clave de la historia que cierra esa sección y abre la siguiente gran zona.
+
+---
+
+## 3. El Diseño de Acertijos (Puzzles)
+
+Este es el motor del *point-and-click*. Un buen acertijo debe ser desafiante pero lógico.
+
+* **La Anatomía del Puzzle:**
+* *Objetivo:* Cruzar un puente custodiado por un trol.
+* *Obstáculo:* El trol tiene hambre y no te deja pasar.
+* *Solución:* Darle un pescado podrido que encontraste en el muelle para que se enferme y se vaya.
+
+
+* **La Regla de Oro:** Evita la "lógica de la Luna" (esos acertijos absurdos de los 90 donde tenías que combinar un gato con una cuerda para hacer un gancho). El jugador debe poder deducir la solución prestando atención al entorno y a los diálogos.
+* **Efecto Dominó:** Los mejores puzzles requieren varios pasos. Para conseguir el pescado podrido, necesitas una caña; para la caña, necesitas un hilo que tiene un sastre; para que el sastre te dé el hilo, debes hacerle un favor...
+
+---
+
+## 4. El "Scripting" y la Interfaz (UI)
+
+¿Cómo interactúa el jugador con el mundo? Tienes dos caminos principales:
+
+* **Verbos Clásicos (Estilo LucasArts):** Una barra inferior con acciones fijas (*Mirar, Tomar, Hablar, Usar*). Da mucha libertad y profundidad, pero puede ser abrumador.
+* **Cursor Contextual (Moderno):** El cursor cambia de forma según lo que apuntes. Si apuntas a una puerta, se vuelve una mano; si apuntas a un personaje, un bocadillo de diálogo. Es más fluido y dinámico (estilo *Broken Sword* o juegos de *Daedalic Entertainment*).
+
+> **Tip Clave de Accesibilidad:** Añade un botón para "resaltar puntos de interés" (*hotspot highlighter*). Tradicionalmente, los jugadores odian el "pixel hunting" (hacer clic ciegamente en toda la pantalla buscando un objeto de un píxel de tamaño).
+
+---
+
+## 5. Herramientas de Desarrollo (Software)
+
+No necesitas programar un motor desde cero. Existen herramientas excelentes diseñadas específicamente para este género:
+
+| Software | Nivel de Dificultad | Ideal para... |
+| --- | --- | --- |
+| **Adventure Game Studio (AGS)** | Medio (usa script propio) | Juegos con estética retro / pixel art de los 90. Es gratuito y tiene una comunidad enorme. |
+| **Visionaire Studio** | Bajo / Medio | Aventuras gráficas modernas en 2D de alta resolución (utilizado en la saga *Deponia*). |
+| **Unity + Adventure Creator** | Medio / Alto | Si buscas hacer algo en 3D o 2.5D, este plugin para Unity es el estándar de la industria hoy en día. |
+| **Godot + Escoria** | Medio | Una opción excelente de código abierto y gratuita para manejar flujos de historias y apuntar y cliquear. |
+
+---
+
+## ¿Por dónde empezar hoy?
+
+No intentes escribir todo el juego de golpe. Empieza creando una **"Habitación de Prueba"** (un *Greybox*).
+
+Dibuja un fondo rápido (aunque sean palitos), pon un personaje, tres objetos interactivos en el suelo y diseña un solo puzzle para abrir una puerta. Si logras que esa pequeña habitación sea divertida y funcione sin errores, ya tienes la base para construir el resto de tu mundo.
+
+¡Absolutamente! Existe, y de hecho es la herramienta más importante para que una aventura gráfica no se convierta en un caos de cables sueltos. En el desarrollo de videojuegos, a este documento en papel se le suele llamar **GDD (Game Design Document) orientado a la narrativa**, o más específicamente, un **Guion Técnico Interactivo**.
+
+Para una aventura gráfica, el papel debe estructurarse de una forma muy distinta a la de una película o un juego de acción, porque necesitas mapear **la lógica, las variables y las acciones del jugador**.
+
+Aquí tienes la estructura ideal paso a paso para armar tu guía sobre papel:
+
+---
+
+## 1. El Mapeo del Flujo (El Gráfico de Puzzles)
+
+Antes de escribir una sola línea de diálogo, necesitas un mapa visual de la lógica del juego. Olvídate del texto largo; usa diagramas de flujo (puedes usar papel cuadriculado, post-its en una pared, o software como Miro/Draw.io).
+
+* **Nodos de Objetivos:** Cuadrados que representan lo que el jugador quiere lograr (ej: *[Abrir la caja fuerte]*).
+* **Nodos de Inventario/Acción:** Círculos que representan lo que se necesita (ej: *[Encontrar la combinación]* $\rightarrow$ *[Usar combinación en la caja fuerte]*).
+* **Líneas de Dependencia:** Flechas que conectan las acciones. Si el diseño es bueno, verás cómo las flechas se abren en paralelo (varios puzzles disponibles) y se cierran en un único punto (un cuello de botella que avanza la historia).
+
+---
+
+## 2. La Ficha de Escenario (O "Room Sheet")
+
+En un *point-and-click*, el juego se divide por habitaciones o pantallas. Para cada pantalla, debes crear una ficha técnica en papel que contenga:
+
+* **Nombre de la Escena:** (Ej: *Escena 04: El Despacho del Detective*).
+* **Descripción Visual:** Qué se ve en el fondo, disposición de las salidas, iluminación y atmósfera.
+* **Lista de Hotspots (Puntos de Interés):** Qué elementos son interactivos y qué pasa cuando el jugador interactúa con ellos.
+
+### Ejemplo de tabla para una Ficha de Escenario:
+
+| Elemento (Hotspot) | Acción: MIRAR | Acción: USAR / TOMAR | Estado / Variable |
+| --- | --- | --- | --- |
+| **Escritorio** | "Está lleno de papeles sin valor." | "No hay nada útil en la superficie." | Ninguno. |
+| **Cajón Cerrado** | "Está trabado. Parece que requiere una llave pequeña." | *Si usa Llave:* Se abre el cajón y cambia el estado a 'Abierto'. | Requiere `llave_cajon = TRUE`. |
+| **Llave Antigua** | "Una llave de bronce brillante." | Añadir a inventario: `llave_cajon`. Desaparece de la pantalla. | Visible solo si `cajon_abierto = FALSE`. |
+
+---
+
+## 3. El Guion Técnico de Diálogos (Árboles de Decisión)
+
+A diferencia del cine, donde el guion es lineal, aquí el guion tiene bifurcaciones. Se escribe usando estructuras de **árboles de diálogo** o guion condicional.
+
+Puedes estructurarlo en papel usando sangrías o códigos de referencia:
+
+> **PERSONAJE: BARMAN**
+> * **Jugador Opción A:** "¿Sabe quién estuvo aquí anoche?"
+> * *Barman:* "No soy de los que hablan de sus clientes, amigo..." (Bloquea información).
+> * *Si el jugador tiene el objeto `BILLETE_100` en inventario:*
+> * **Jugador Opción A1:** "Quizás esto refresque su memoria (Dar billete)."
+> * *Barman:* "Ah, el señor Suárez estuvo aquí hasta las tres..." (Cambia variable `sabe_de_Suarez = TRUE`).
+> 
+> 
+> 
+> 
+> * **Jugador Opción B:** "Sirveme un trago."
+> * *Barman:* "Solo nos queda cerveza tibia."
+> 
+> 
+> 
+> 
+
+---
+
+## 4. La Matriz de Combinación de Objetivos (La "Matriz de la Locura")
+
+Para evitar errores de programación y prever la frustración del jugador, los diseñadores usan una matriz de doble entrada en papel o Excel para cruzar **todos los objetos del inventario entre sí** y **con los objetos del escenario**.
+
+Si tienes 4 objetos en el inventario: *Llave, Cuchillo, Encendedor, Pescado*.
+
+* ¿Qué pasa si el jugador usa el *Cuchillo* con el *Pescado*? $\rightarrow$ "Cortas el pescado y encuentras un anzuelo" (Progreso).
+* ¿Qué pasa si usa el *Encendedor* con el *Pescado*? $\rightarrow$ "Huele bien, pero no tengo dónde cocinarlo" (Diálogo de pista).
+* ¿Qué pasa si usa la *Llave* con el *Cuchillo*? $\rightarrow$ "No vas a afilar nada con eso" (Diálogo genérico de error).
+
+Definir estos "diálogos de error" en tu guion técnico es lo que le da alma y humor al juego. En lugar de un seco *"Eso no funciona"*, puedes escribir líneas personalizadas que recompensen al jugador por intentar cosas raras.
+
+## Resumen: Tu "Biblia de Diseño" en Papel
+
+Para empezar, comprate un cuaderno y divídelo en estas cuatro secciones:
+
+1. **Sinopsis y Mapas de Puzzles** (El esqueleto lógico).
+2. **Fichas de Habitaciones** (Los planos del arte y la interacción).
+3. **Guion de Diálogos Ramificados** (La historia interactiva).
+4. **Lista de Variables Globales** (El inventario y los interruptores ON/OFF que el motor del juego tendrá que chequear).
+
+¿Hay alguna ambientación o idea temática que ya tengas en mente para tu aventura? Podríamos armar el boceto de la primera habitación como ejemplo.
